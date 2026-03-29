@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ajouter Médecin</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; }
+        form { width:400px; margin:auto; background:white; padding:20px; border-radius:10px; }
+        input { width:100%; padding:8px; margin:10px 0; }
+        button { background:#9b59b6; color:white; padding:10px; border:none; width:100%; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">👨‍⚕️ Ajouter Médecin</h2>
+
+<form th:action="@{/save-medecin}" th:object="${medecin}" method="post">
+
+    <input type="text" th:field="*{nom}" placeholder="Nom" required>
+    <input type="text" th:field="*{specialite}" placeholder="Spécialité" required>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+</body>
+</html>

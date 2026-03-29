@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rendez-vous</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; padding:20px; }
+        h1 { color:#2c3e50; }
+        table { width:100%; border-collapse:collapse; background:white; }
+        th, td { padding:10px; border:1px solid #ddd; text-align:center; }
+        th { background:#3498db; color:white; }
+        a { text-decoration:none; padding:6px 10px; border-radius:5px; color:white; }
+        .btn { background:#2ecc71; }
+        .delete { background:#e74c3c; }
+        .status { background:#f39c12; }
+        .top { margin-bottom:15px; }
+
+        .filters {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .filters form {
+            margin-bottom: 10px;
+        }
+
+        select, input {
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📅 Liste des Rendez-vous</h1>
+
+<div class="top">
+    <a href="/add-rdv" class="btn">➕ Ajouter RDV</a>
+    <a href="/add-patient" class="btn">👤 Ajouter Patient</a>
+    <a href="/add-medecin" class="btn">👨‍⚕️ Ajouter Médecin</a>
+    <a href="/stats" class="btn">📊 Statistiques</a>
+</div>
+
+<!-- 🔍 FILTRES -->
+<div class="filters">
+
+    <!-- Filtre par statut -->
+    <form action="/filter" method="get">
+        <label>Statut:</label>
+        <select name="statut">
+            <option value="CONFIRME">Confirmé</option>
+            <option value="ANNULE">Annulé</option>
+            <option value="ABSENT">Absent</option>
+        </select>
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <!-- Filtre par date -->
+    <form action="/filter-date" method="get">
+        <label>Date début:</label>
+        <input type="datetime-local" name="start">
+
+        <label>Date fin:</label>
+        <input type="datetime-local" name="end">
+
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <!-- Filtre par médecin -->
+    <form action="/filter-medecin" method="get">
+        <label>Médecin:</label>
+        <select name="id">
+            <option th:each="m : ${medecins}"
+                    th:value="${m.id}"
+                    th:text="${m.nom}">
+            </option>
+        </select>
+        <button type="submit">Filtrer</button>
+    </form>
+
+</div>
+
+<!-- TABLE -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Statut</th>
+        <th>Motif</th>
+        <th>Patient</th>
+        <th>Médecin</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="r : ${rdvs}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.dateHeure}"></td>
+        <td th:text="${r.statut}"></td>
+        <td th:text="${r.motif}"></td>
+        <td th:text="${r.patient.nom}"></td>
+        <td th:text="${r.medecin.nom}"></td>
+
+        <td>
+            <a th:href="@{'/update-status/' + ${r.id} + '/CONFIRME'}" class="status">✔</a>
+            <a th:href="@{'/update-status/' + ${r.id} + '/ABSENT'}" class="status">❌</a>
+            <a th:href="@{'/delete-rdv/' + ${r.id}}" class="delete">🗑</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ajouter RDV</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; }
+        form { width:400px; margin:auto; background:white; padding:20px; border-radius:10px; }
+        input, select { width:100%; padding:8px; margin:10px 0; }
+        button { background:#3498db; color:white; padding:10px; border:none; width:100%; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">➕ Ajouter Rendez-vous</h2>
+
+<form th:action="@{/save-rdv}" th:object="${rdv}" method="post">
+
+    <input type="datetime-local" th:field="*{dateHeure}" required>
+
+    <input type="text" th:field="*{motif}" placeholder="Motif" required>
+
+    <select name="patient.id">
+        <option th:each="p : ${patients}"
+                th:value="${p.id}"
+                th:text="${p.nom}">
+        </option>
+    </select>
+
+    <select name="medecin.id">
+        <option th:each="m : ${medecins}"
+                th:value="${m.id}"
+                th:text="${m.nom}">
+        </option>
+    </select>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+</body>
+</html>
